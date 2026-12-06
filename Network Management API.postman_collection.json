@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "cffa28a4-2b76-4d79-9496-249e61f65543",
+    "name": "Network Management API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60752510",
+    "_collection_link": "https://go.postman.co/collection/60752510-cffa28a4-2b76-4d79-9496-249e61f65543?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Nodes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://example.com/nodes",
+          "protocol": "https",
+          "host": [
+            "example",
+            "com"
+          ],
+          "path": [
+            "nodes"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 - List of Nodes",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://example.com/nodes",
+              "protocol": "https",
+              "host": [
+                "example",
+                "com"
+              ],
+              "path": [
+                "nodes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"nodes\": [1, 2, 3, 4, 5, 6]\r\n}"
+        },
+        {
+          "name": "400 - Invalid Data",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://example.com/nodes",
+              "protocol": "https",
+              "host": [
+                "example",
+                "com"
+              ],
+              "path": [
+                "nodes"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"error\": \"Invalid data\",\r\n    \"message\": \"The network data is invalid.\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Node 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://example.com/nodes/2",
+          "protocol": "https",
+          "host": [
+            "example",
+            "com"
+          ],
+          "path": [
+            "nodes",
+            "2"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 - Node 2 Information",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://example.com/nodes/2",
+              "protocol": "https",
+              "host": [
+                "example",
+                "com"
+              ],
+              "path": [
+                "nodes",
+                "2"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"id\": 2,\r\n    \"degree\": 3,\r\n    \"neighbors\": [1, 3, 4]\r\n}"
+        },
+        {
+          "name": "404 - Node Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://example.com/nodes/99",
+              "protocol": "https",
+              "host": [
+                "example",
+                "com"
+              ],
+              "path": [
+                "nodes",
+                "99"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"error\": \"Node not found\",\r\n    \"message\": \"The requested node does not exist.\"\r\n}"
+        }
+      ]
+    }
+  ]
+}
